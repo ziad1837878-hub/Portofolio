@@ -1,73 +1,558 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ziad Ahmed | Personal Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            dark: '#0b0f19',
-            card: '#111827',
-            accent: '#38bdf8',
-          }
-        }
-      }
-    }
-  </script>
+  <title>Ziad Ahmed Abd Elmonem Ali | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
+    :root {
+      --bg: #060b14;
+      --surface: #0d1526;
+      --card: #111c33;
+      --border: rgba(59, 130, 246, 0.25);
+      --primary: #3b82f6;
+      --accent: #14b8a6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --nav: rgba(6, 11, 20, 0.9);
+    }
+    body.light {
+      --bg: #f1f5fb;
+      --surface: #e2e9f5;
+      --card: #ffffff;
+      --border: rgba(59, 130, 246, 0.22);
+      --primary: #2563eb;
+      --accent: #0d9488;
+      --text: #0f172a;
+      --muted: #475569;
+      --nav: rgba(255, 255, 255, 0.94);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
     body {
-      background-color: #0b0f19;
-      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background .25s, color .25s;
     }
-    .glass {
-      background: rgba(17, 24, 39, 0.75);
+    body::before {
+      content: "";
+      position: fixed;
+      top: -150px;
+      right: -120px;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--border);
     }
-    .gradient-text {
-      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .nav-wrap {
+      max-width: 1080px;
+      margin: auto;
+      padding: .85rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .8rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      padding: .38rem .65rem;
+      border-radius: 9px;
+      font-size: .9rem;
+    }
+    .nav-menu { display: flex; gap: 1.15rem; list-style: none; }
+    .nav-menu a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 600;
+      transition: .2s;
+    }
+    .nav-menu a:hover { color: var(--accent); }
+    .nav-actions { display: flex; gap: .45rem; }
+    .n-btn {
+      padding: .42rem .78rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: .78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      transition: .2s;
+    }
+    .n-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+
+    .container { max-width: 1060px; margin: auto; padding: 0 1.2rem; }
+    section { padding: 3.4rem 0; }
+    .kicker {
+      display: inline-block;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: .3rem;
+    }
+    .sec-h { font-size: 1.75rem; font-weight: 800; margin-bottom: 1.6rem; }
+
+    /* Hero */
+    .hero {
+      padding: 3.6rem 0 2.4rem;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .36rem .9rem;
+      border-radius: 99px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: .5rem;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: .9rem;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: 1.4rem;
+      max-width: 570px;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .btn {
+      padding: .72rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: .86rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .48rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: .2s;
+    }
+    .btn.main {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+
+    /* Right Summary Card */
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+    .p-head {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .avatar-za {
+      width: 62px;
+      height: 62px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .52rem 0;
+      font-size: .85rem;
+      border-bottom: 1px dashed var(--border);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row span { color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.45rem;
+      transition: .22s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .card h3 { font-size: 1.08rem; margin-bottom: .45rem; }
+    .card p { color: var(--muted); font-size: .88rem; }
+
+    .c-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: .6rem;
+      font-size: .75rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .tag-sm {
+      padding: .2rem .6rem;
+      border-radius: 99px;
+      background: rgba(20, 184, 166, 0.14);
+      color: var(--accent);
+      font-size: .72rem;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .95rem; }
+    .pill {
+      padding: .3rem .72rem;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.26);
+      color: var(--primary);
+      font-size: .77rem;
+      font-weight: 700;
+    }
+    .pill.teal {
+      background: rgba(20, 184, 166, 0.12);
+      border-color: rgba(20, 184, 166, 0.28);
+      color: var(--accent);
+    }
+    .btn-row { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .s-btn {
+      padding: .42rem .8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: .78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      transition: .2s;
+    }
+    .s-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    input, textarea {
+      width: 100%;
+      padding: .78rem .95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      margin: .35rem 0 .9rem;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .84rem;
+    }
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: .65rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: .85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+      z-index: 999;
+    }
+    #toast.show { opacity: 1; transform: translateY(-4px); }
+
+    @media (max-width: 840px) {
+      .hero { grid-template-columns: 1fr; }
+      .nav-menu { display: none; }
+    }
+    @media print {
+      nav, .hero-btns, .btn-row, #contact, #toast { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .profile-card { border: 1px solid #cbd5e1; background: #fff; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
-
-  <!-- Navbar -->
-  <header class="fixed top-0 inset-x-0 z-50 glass">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#home" class="text-xl font-bold tracking-tight text-white">
-        Ziad<span class="text-sky-400">.</span>
+<body>
+  <nav>
+    <div class="nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-badge">&lt;ZA/&gt;</span>
+        <strong>Ziad Ahmed</strong>
       </a>
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-        <a href="#about" class="hover:text-sky-400 transition">About</a>
-        <a href="#skills" class="hover:text-sky-400 transition">Skills</a>
-        <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
-        <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
-      </nav>
-      <a href="#contact" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">
-        Hire Me
-      </a>
+      <ul class="nav-menu">
+        <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+        <li><a href="#about" data-en="About & Skills" data-ar="نبذة ومهاراتي">About &amp; Skills</a></li>
+        <li><a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+        <li><a href="#accounts" data-en="Accounts" data-ar="حساباتي">Accounts</a></li>
+        <li><a href="#contact" data-en="Contact" data-ar="تواصل معي">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="n-btn" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+        <button class="n-btn" id="langBtn" onclick="toggleLang()">عربي</button>
+        <button class="n-btn" id="themeBtn" onclick="toggleTheme()"><i class="fa-solid fa-sun"></i></button>
+      </div>
     </div>
-  </header>
+  </nav>
 
-  <!-- Hero Section -->
-  <section id="home" class="min-h-screen flex items-center pt-20 pb-12 px-6 relative overflow-hidden">
-    <div class="absolute top-1/4 -left-20 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-1/4 -right-20 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-6xl mx-auto w-full grid md:grid-cols-12 gap-12 items-center">
-      <div class="md:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-medium">
-          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-          Available for Opportunities & Collaborations
+  <main class="container">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div>
+        <div class="status-pill"><span class="dot"></span> <span data-en="Computer Science & IT Student" data-ar="طالب علوم الحاسب وتكنولوجيا المعلومات">Computer Science &amp; IT Student</span></div>
+        <h1>Ziad Ahmed <span>Abd Elmonem Ali</span></h1>
+        <div class="hero-sub" data-en="Software Development & Computing Fundamentals" data-ar="تطوير البرمجيات وأساسيات علوم الحاسب">Software Development &amp; Computing Fundamentals</div>
+        <p data-en="Focused on writing clean C++ code, understanding computer architecture and digital logic, and building modern web interfaces with steady growth and hands-on practice." data-ar="أركز على كتابة أكواد C++ منظمة، فهم بنية الحاسب والتصميم المنطقي الرقمي، وبناء واجهات ويب حديثة بالتعلم المستمر والتطبيق العملي.">Focused on writing clean C++ code, understanding computer architecture and digital logic, and building modern web interfaces with steady growth and hands-on practice.</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn main"><i class="fa-solid fa-code"></i> <span data-en="View Projects" data-ar="استعراض المشاريع">View Projects</span></a>
+          <a href="https://github.com/ziad1837878-hub" target="_blank" class="btn"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="https://wa.me/201022654947" target="_blank" class="btn"><i class="fa-brands fa-whatsapp"></i> <span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span></a>
         </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="p-head">
+          <div class="avatar-za">ZA</div>
+          <div>
+            <h3 style="font-size:1.05rem;">Ziad Ahmed Abd Elmonem</h3>
+            <small style="color:var(--accent);font-weight:700;">@ziad1837878-hub</small>
+          </div>
+        </div>
+        <div class="info-row"><span data-en="Field" data-ar="التخصص">Field</span><strong>Computer Science &amp; IT</strong></div>
+        <div class="info-row"><span data-en="Core Stack" data-ar="التقنيات">Core Stack</span><strong>C++ • Logic • Web</strong></div>
+        <div class="info-row"><span data-en="Phone / WhatsApp" data-ar="تليفون / واتساب">Phone / WhatsApp</span><strong class="ltr-num">0102 265 4947</strong></div>
+        <div class="info-row"><span data-en="Status" data-ar="الحالة">Status</span><strong style="color:var(--accent);" data-en="Open to Collaborate" data-ar="متاح للتعاون">Open to Collaborate</strong></div>
+      </div>
+    </section>
+
+    <!-- About & Skills -->
+    <section id="about">
+      <span class="kicker" data-en="OVERVIEW" data-ar="نظرة عامة">OVERVIEW</span>
+      <h2 class="sec-h" data-en="About Me & Technical Skills" data-ar="نبذة عني ومهاراتي التقنية">About Me &amp; Technical Skills</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3><i class="fa-solid fa-user-check" style="color:var(--primary);"></i> <span data-en="Who I Am" data-ar="من أنا">Who I Am</span></h3>
+          <p style="margin-top:.6rem;" data-en="I am Ziad Ahmed Abd Elmonem Ali, a computer science student building a strong foundation in programming, algorithmic problem solving, digital logic design, and web development." data-ar="أنا زياد أحمد عبد المنعم علي، طالب علوم حاسب أبني أساساً قوياً في البرمجة، حل المشكلات الخوارزمية، التصميم المنطقي الرقمي، وتطوير الويب.">I am Ziad Ahmed Abd Elmonem Ali, a computer science student building a strong foundation in programming, algorithmic problem solving, digital logic design, and web development.</p>
+          <div class="pills">
+            <span class="pill teal">Analytical Thinking</span>
+            <span class="pill">Problem Solving</span>
+            <span class="pill">Team Collaboration</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><i class="fa-solid fa-layer-group" style="color:var(--accent);"></i> <span data-en="Technical Stack" data-ar="المهارات والأدوات">Technical Stack</span></h3>
+          <p style="margin-top:.6rem;" data-en="Core programming languages, hardware concepts, and development tools I work with:" data-ar="لغات البرمجة ومفاهيم الهاردوير وأدوات التطوير التي أعمل بها:">Core programming languages, hardware concepts, and development tools I work with:</p>
+          <div class="pills">
+            <span class="pill">C++</span>
+            <span class="pill teal">Digital Logic</span>
+            <span class="pill">HTML5 &amp; CSS3</span>
+            <span class="pill teal">Git &amp; GitHub</span>
+            <span class="pill">Computer Hardware</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <span class="kicker" data-en="PORTFOLIO" data-ar="أعمالي">PORTFOLIO</span>
+      <h2 class="sec-h" data-en="Academic & Practical Projects" data-ar="المشاريع والتطبيقات">Academic &amp; Practical Projects</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="c-top"><span>PROGRAMMING • C++</span><span class="tag-sm">Core</span></div>
+          <h3>Structured C++ Problem Solving</h3>
+          <p>Modular C++ console applications implementing clean functions, arrays, and structured algorithms for efficient problem solving.</p>
+          <div class="pills">
+            <span class="pill">C++</span>
+            <span class="pill">Algorithms</span>
+            <span class="pill">Clean Code</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="c-top"><span>HARDWARE • LOGIC</span><span class="tag-sm">Circuits</span></div>
+          <h3>Digital Logic &amp; Number Systems</h3>
+          <p>Design and simplification of combinational logic circuits, Boolean expressions, and base conversions across binary and hexadecimal systems.</p>
+          <div class="pills">
+            <span class="pill teal">Digital Design</span>
+            <span class="pill">Boolean Logic</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="c-top"><span>WEB • GITHUB</span><span class="tag-sm">Live</span></div>
+          <h3>Personal Developer Portfolio</h3>
+          <p>Responsive bilingual personal portfolio hosted on GitHub Pages with dark/light mode and direct communication tools.</p>
+          <div class="pills">
+            <span class="pill">HTML5</span>
+            <span class="pill">CSS3</span>
+            <span class="pill teal">GitHub Pages</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accounts & Contact Links -->
+    <section id="accounts">
+      <span class="kicker" data-en="CONNECT" data-ar="حساباتي">CONNECT</span>
+      <h2 class="sec-h" data-en="Official Accounts & Direct Contact" data-ar="روابط الحسابات والتواصل">Official Accounts &amp; Direct Contact</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="c-top"><span><i class="fa-brands fa-github"></i> GITHUB</span></div>
+          <h3>@ziad1837878-hub</h3>
+          <div class="btn-row">
+            <a href="https://github.com/ziad1837878-hub" target="_blank" class="s-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Profile</a>
+            <button class="s-btn" onclick="copyTxt('https://github.com/ziad1837878-hub')"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="c-top"><span><i class="fa-brands fa-whatsapp"></i> PHONE &amp; WHATSAPP</span></div>
+          <h3><span class="ltr-num">0102 265 4947</span></h3>
+          <div class="btn-row">
+            <a href="https://wa.me/201022654947" target="_blank" class="s-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            <a href="tel:+201022654947" class="s-btn"><i class="fa-solid fa-phone"></i> Call</a>
+            <button class="s-btn" onclick="copyTxt('01022654947')"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="c-top"><span><i class="fa-solid fa-envelope"></i> GMAIL</span></div>
+          <h3 style="font-size:.94rem;word-break:break-all;">ziad1837878@gmail.com</h3>
+          <div class="btn-row">
+            <a href="mailto:ziad1837878@gmail.com" class="s-btn"><i class="fa-solid fa-paper-plane"></i> Send Email</a>
+            <button class="s-btn" onclick="copyTxt('ziad1837878@gmail.com')"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+      <span class="kicker" data-en="MESSAGE" data-ar="رسالة سريعة">MESSAGE</span>
+      <h2 class="sec-h" data-en="Send a Quick Message" data-ar="أرسل رسالة مباشرة">Send a Quick Message</h2>
+      <div class="card" style="max-width:650px;">
+        <form onsubmit="sendMail(event)">
+          <input id="uname" placeholder="Your Name / الاسم" required />
+          <input id="sub" placeholder="Subject / الموضوع" required />
+          <textarea id="msg" rows="3" placeholder="Write your message... / اكتب رسالتك هنا" required></textarea>
+          <div style="display:flex;gap:.7rem;flex-wrap:wrap;">
+            <button type="submit" class="btn main"><i class="fa-solid fa-envelope"></i> Email</button>
+            <button type="button" class="btn" onclick="sendWA()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>©️ 2026 Ziad Ahmed Abd Elmonem Ali • Built for GitHub Pages</footer>
+  <div id="toast">Copied! ✓</div>
+
+  <script>
+    let isAr = false;
+    function toggleLang() {
+      isAr = !isAr;
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = isAr ? 'English' : 'عربي';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      });
+    }
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+      const light = document.body.classList.contains('light');
+      document.getElementById('themeBtn').innerHTML = light ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    }
+    function copyTxt(val) {
+      navigator.clipboard.writeText(val);
+      const t = document.getElementById('toast');
+      t.textContent = isAr ? 'تم النسخ! ✓' : 'Copied! ✓';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+    function sendMail(e) {
+      e.preventDefault();
+      location.href = `mailto:ziad1837878@gmail.com?subject=${encodeURIComponent(sub.value + ' - ' + uname.value)}&body=${encodeURIComponent(msg.value)}`;
+    }
+    function sendWA() {
+      window.open(`https://wa.me/201022654947?text=${encodeURIComponent('Hi Ziad, I am ' + (uname.value || '') + ': ' + (msg.value || ''))}`, '_blank');
+    }
+  </script>
+</body>
+</html>
